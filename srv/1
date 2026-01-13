@@ -1,0 +1,26 @@
+[uwsgi]
+chdir = /srv/netpap3
+module = netpap.wsgi:application
+home = /srv/venv3
+socket = /srv/sockets/netpap3.sock
+log-level = debug 
+chmod-socket = 666
+vacuum = true
+master = true
+processes = 4
+threads = 2
+harakiri = 120
+harakiri-verbose = true
+max-requests = 5000
+buffer-size = 32768
+lazy-apps = true
+die-on-term = true
+log-slow = true
+log-slow-verbose = true
+logto = /var/log/uwsgi/netpap.log
+log-format = "%(addr) - [%(ltime)] \"%(method) %(uri)\" => %(status) [%(msecs) ms] (%(size) bytes)"
+stats = /tmp/uwsgi.stats.sock
+cheaper = 2
+cheaper-initial = 4
+cheaper-overload = 10
+

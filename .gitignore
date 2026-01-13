@@ -1,0 +1,15 @@
+# Secrets / sensitive
+*.sql
+*.env
+*.key
+*.pem
+*token*
+*secret*
+id_rsa*
+*.ovpn
+
+# Runtime / junk
+venv/
+sockets/
+__pycache__/
+*.log
